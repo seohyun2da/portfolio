@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상세페이지 디자인 — SEOHYUN YUN</title>
+<meta name="description" content="틴트 1mm 컨설팅 판매 상세페이지 리디자인 — 기획 · 디자인">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800&family=Inter:wght@400&family=Inter+Tight:wght@100;200;300;500&family=Noto+Sans+KR:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Layout: eql-wireframe (1440px fixed canvas, absolute positions) kept as-is.
+     Grey placeholders are filled with the Tynt redesign: live pages, page captures and its own photos. */
+  :root{
+    --ph:#d9d9d9; --ph-txt:#8a8a8a; --ph-dark:#4a4a4a; --ph-mid:#c4c4c4;
+    --ink:#000; --body:#222; --muted:#8a8a8a;
+    --didone:'Bodoni Moda',Georgia,serif; --thin:'Inter Tight','Helvetica Neue',Arial,sans-serif; --kr:'Noto Sans KR',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+  p{margin:0}
+  a{color:inherit}
+  .page{width:1440px;margin:0 auto;position:relative;overflow:hidden}
+  section{position:relative;width:1440px}
+  .a{position:absolute}
+
+  /* 이미지·영상 자리 (회색 박스) */
+  .ph{position:absolute;background:var(--ph);display:flex;align-items:center;justify-content:center;color:var(--ph-txt);font-size:12px;letter-spacing:.04em;text-transform:uppercase;overflow:hidden}
+  .ph::after{content:attr(data-l)}
+  .ph.dark{background:var(--ph-dark);color:#8f8f8f}
+  .ph.mid{background:var(--ph-mid);color:#7a7a7a;box-shadow:0 20px 40px rgba(0,0,0,.12)}
+  .ph.phone{border-radius:30px}
+  .r6{border-radius:6px}
+
+  /* 텍스트 */
+  .h-bold{font-size:28px;font-weight:700;line-height:1.38;letter-spacing:-.03em}
+  .h-xl{font-size:44px;font-weight:700;line-height:1.3;letter-spacing:-.03em}
+  .body{font-size:12.5px;line-height:1.9;color:var(--body);letter-spacing:-.01em}
+  .body p + p{margin-top:16px}
+  .h-bold + .body{margin-top:22px}
+  .cnum{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border:2.5px solid currentColor;border-radius:50%;font-size:15px;font-weight:700;margin-right:6px;vertical-align:3px;line-height:1}
+  .circle{position:absolute;width:56px;height:56px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}
+  .caps{font-size:10.5px;line-height:1.65;letter-spacing:.03em;text-transform:uppercase}
+
+  /* 01 intro */
+  .vert{position:absolute;left:18px;top:360px;height:220px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between;font-size:10px;line-height:1.45;letter-spacing:.02em}
+
+  /* 03 interview */
+  .insight{position:absolute;left:880px;width:520px}
+  .tag{display:inline-block;background:#000;color:#fff;font-size:8px;padding:2px 7px;letter-spacing:.05em}
+  .insight .title{font-size:74px;font-weight:400;letter-spacing:-.035em;line-height:1.05;margin-top:8px}
+  .insight .sub{font-size:18px;font-weight:700;margin-top:14px;letter-spacing:-.02em}
+  .insight .desc{font-size:12.5px;line-height:1.85;margin-top:8px;color:var(--body)}
+
+  /* 05 principle */
+  .principle-bg{position:absolute;left:20px;top:140px;width:1400px;height:1440px;border-radius:6px;background:linear-gradient(#fff 0%,#e2e5e9 100%)}
+  .prin{position:absolute;left:0;width:1440px;text-align:center}
+  .prin .circle{position:static;margin:0 auto;width:38px;height:38px;font-size:18px}
+  .prin .eng{font-size:13px;font-weight:700;margin-top:16px}
+  .prin .ko{font-size:36px;font-weight:600;letter-spacing:-.03em;margin-top:6px}
+
+  /* 07 proposal */
+  .light{color:#fff}
+  .light .body{color:#e6e6e6}
+  .prop-item{position:absolute;left:720px}
+  .prop-item .st{font-size:34px;font-weight:600;letter-spacing:-.03em}
+  .prop-item .st span{font-size:24px;font-weight:400;margin-left:12px;vertical-align:6px}
+  .prop-item .body{margin-top:18px;font-size:11.5px}
+
+  /* 09 A zone */
+  .brands{position:absolute;left:20px;width:1400px;text-align:center;font-size:44px;line-height:65px;letter-spacing:-.02em}
+  .inl{display:inline-block;width:104px;height:36px;border-radius:18px;background:var(--ph) center/cover no-repeat;vertical-align:-4px}
+
+  /* 11 B zone slider */
+  .slider{position:absolute;left:0;width:1440px;display:flex;gap:4px;align-items:flex-start;overflow-x:auto;padding-bottom:30px;scrollbar-width:none}
+  .slider::-webkit-scrollbar{display:none}
+  .card{position:relative;flex:0 0 170px;background:var(--ph) center/cover no-repeat}
+  .card .lbl{position:absolute;left:0;bottom:-14px;background:#000;color:#fff;font-size:10px;letter-spacing:.04em;padding:6px 10px}
+  .card.lb .lbl{left:auto;right:0}
+
+  /* 12 UI system */
+  .sw{position:absolute;padding:20px;font-size:14px;line-height:1.5;color:#fff}
+  .ico-row{position:absolute;left:0;right:0;top:205px;display:flex;justify-content:space-around;padding:0 80px}
+  .ico{width:48px;height:48px;border:2px dashed #b5b5b5;border-radius:6px}
+  .fonts{position:absolute;left:478px;font-size:74px;font-weight:600;letter-spacing:-.035em;line-height:1.45}
+  .fonts small{font-size:9px;font-weight:400;letter-spacing:0;margin-left:6px;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
+  .spec{position:absolute;border:1px solid #ddd;border-radius:4px}
+  .spec span{position:absolute}
+  .glyph{position:absolute;background:#f5f5f5;padding:18px}
+  .glyph .lab{font-size:13px}
+  .glyph .big{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:110px;font-weight:700;line-height:1}
+
+  /* 15 credit */
+  .credits{position:absolute;left:125px}
+  .credits .grp + .grp{margin-top:32px}
+  .credits .role{font-size:19px;font-weight:700;margin-bottom:10px;letter-spacing:-.02em}
+  .credits .name{font-size:14px;line-height:30px}
+  .credits .foot{margin-top:70px;font-size:11px;color:var(--muted)}
+  .credits .foot .ph{position:static;width:90px;height:40px;margin-bottom:14px}
+
+  /* ---------- filled placeholders ---------- */
+  .ph.fill::after{content:none}
+  .ph.fill{background-color:#1a1a1a;background-position:center;background-size:cover;background-repeat:no-repeat}
+  .ph.dark.fill::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,11,11,0) 35%,rgba(11,11,11,.88))}
+  .ph.phone.fill{border:7px solid #0b0b0b;background-color:#0b0b0b}
+  /* page capture: background offset set by script from data-y (px of the 430px-wide capture) */
+  .shot{background-repeat:no-repeat !important;background-color:#0b0b0b}
+  .live{position:absolute;left:0;top:0;width:430px;border:0;transform-origin:0 0;background:#0b0b0b}
+
+  /* before / after frames inside the PC mockups */
+  .cmp{position:absolute;inset:0;background:#f2f2f2;display:block;text-transform:none;letter-spacing:0;color:#000}
+  .cmp__bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 16px;border-bottom:1px solid #e1e1e1;background:#fafafa}
+  .cmp__bar i{width:9px;height:9px;border-radius:50%;background:#d0d0d0}
+  .cmp__bar b{margin-left:14px;font-size:11px;font-weight:500;color:#8a8a8a;font-family:var(--thin)}
+  .cmp__cols{position:absolute;left:0;right:0;top:34px;bottom:0;display:flex;justify-content:center;gap:40px;padding:28px 0 0}
+  .cmp__col{position:relative;width:410px;height:100%}
+  .cmp__col .shot{position:absolute;left:0;right:0;top:30px;bottom:0;border-radius:4px 4px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .cmp__tag{position:absolute;left:0;top:0;font-family:var(--thin);font-size:11px;font-weight:500;letter-spacing:.14em}
+  .cmp__tag em{font-style:normal;color:#8a8a8a;margin-left:8px;letter-spacing:0}
+
+  /* Tynt type */
+  .didone{font-family:var(--didone);font-weight:800;letter-spacing:-.035em;line-height:.8}
+  .thin{font-family:var(--thin);font-weight:100;letter-spacing:-.045em}
+  .band{position:absolute;left:50px;width:640px;height:200px;background:rgba(214,232,240,.6);display:flex;flex-direction:column;justify-content:center;padding:0 36px;color:#0b0b0b}
+  .band b{font-family:var(--thin);font-weight:500;font-size:11px;letter-spacing:.14em}
+  .band p{font-size:22px;font-weight:600;letter-spacing:-.03em;margin-top:10px;line-height:1.4}
+
+  /* top link back to the main site */
+  .back{position:fixed;left:20px;top:16px;z-index:10;font-family:var(--thin);font-weight:500;font-size:11px;letter-spacing:.14em;text-decoration:none;background:#fff;padding:6px 10px;border:1px solid #000}
+  .back:hover{background:#000;color:#fff}
+
+  /* phone mockup */
+  .dev{position:absolute;border-radius:48px;background:#121212;padding:11px;box-shadow:0 40px 70px -20px rgba(0,0,0,.35),inset 0 0 0 1.5px #3b3b3b}
+  .dev.sm{border-radius:40px;padding:9px}
+  .dev .scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#0b0b0b}
+  .dev.sm .scr{border-radius:31px}
+  .dev .scr::after{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:31%;height:21px;border-radius:12px;background:#000;z-index:3;pointer-events:none}
+  .dev .scr .shot{position:absolute;inset:0}
+  .dev.lg{border-radius:54px;padding:12px}
+  .dev.lg .scr{border-radius:43px}
+  .wall{position:absolute;left:0;width:1440px;text-align:center;font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:62px;line-height:1.5;letter-spacing:-.045em;color:#000;z-index:1}
+  .wall div{white-space:nowrap}
+  .wpic{display:inline-block;width:150px;height:74px;border-radius:40px;background:#ddd center/cover;vertical-align:-14px;margin:0 6px}
+  .roll{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% auto}
+  .wide{position:absolute;border:3px solid #111;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.3)}
+  .wide__bar{height:40px;display:flex;align-items:center;gap:7px;padding:0 20px;border-bottom:1px solid #e6e6e6}
+  .wide__bar i{width:10px;height:10px;border-radius:50%;background:#d6d6d6}
+  .wide__bar b{margin-left:14px;font:500 11px/1 var(--thin);letter-spacing:.06em;color:#8a8a8a}
+  .wide__cols .col{position:relative;overflow:hidden;background:#0b0b0b}
+  .wide__cols{position:absolute;top:40px;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px 14px 0;background:#f2f2f2}
+  .wide__cols .roll{position:relative;inset:auto;height:100%;border-radius:8px 8px 0 0;background-color:#000}
+  .dev-cap{position:absolute;font-family:var(--thin);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#8a8a8a;text-align:center}
+  .dev-cap b{display:block;color:#000;font-family:var(--kr);font-weight:500;font-size:14px;letter-spacing:-.01em;text-transform:none;margin-bottom:6px}
+  .eyebrow{font-family:var(--thin);font-size:11px;font-weight:500;letter-spacing:.16em;color:#8a8a8a}
+  .rule{position:absolute;left:880px;width:500px}
+  .rule .circle{position:static;width:38px;height:38px;font-size:18px;background:#fff;color:#000}
+  .rule .st{font-size:30px;font-weight:600;letter-spacing:-.03em;margin-top:18px}
+  .rule .body{margin-top:12px;font-size:13px}
+  .meta{position:absolute;left:720px;width:600px;border-top:1px solid #000}
+  .meta div{display:flex;padding:14px 0;border-bottom:1px solid #e1e1e1;font-size:13.5px}
+  .meta dt,.meta span:first-child{width:150px;font-family:var(--thin);font-weight:500;font-size:11px;letter-spacing:.14em;color:#8a8a8a;padding-top:2px}
+</style>
+</head>
+<body>
+<a class="back" href="index.html#work">[ ← BACK TO WORK ]</a>
+<div class="page" id="page">
+
+  <!-- 01 INTRO -->
+  <section style="height:1100px">
+    <div class="vert">
+      <div>TYNT DETAIL PAGE<br>REDESIGN PROJECT</div>
+      <div>© 2026 SEOHYUN YUN</div>
+    </div>
+    <div class="a" style="left:580px;top:320px;width:840px;height:265px;display:flex;align-items:flex-end;justify-content:space-between">
+      <span class="didone" style="font-size:250px">Tynt</span>
+      <span class="thin" style="font-size:64px;line-height:1;padding-bottom:6px">1mm<br><i style="font-weight:200">Redesign.</i></span>
+    </div>
+    <div class="ph dark r6 fill" style="left:20px;top:610px;width:1400px;height:430px;background:#0b0b0b">
+      <div class="a" style="inset:0;display:flex;gap:4px">
+        <div style="flex:1;background:url(work/tynt/total/assets/d-s1-card1-after.jpg) center 25%/cover"></div>
+        <div style="flex:1;background:url(work/tynt/makeup/assets/d-s1-rv2-after.jpg) center 20%/cover"></div>
+        <div style="flex:1;background:url(work/tynt/total/assets/d-s1-card3-after.jpg) center 25%/cover"></div>
+        <div style="flex:1;background:url(work/tynt/makeup/assets/d-s5-benefit3-after.jpg) center 25%/cover"></div>
+        <div style="flex:1;background:url(work/tynt/total/assets/d-s6-case3-after.jpg) center 25%/cover"></div>
+        <div style="flex:1;background:url(work/tynt/makeup/assets/d-s6-case3-after.jpg) center 25%/cover"></div>
+      </div>
+    </div>
+    <div class="a caps" style="left:125px;top:975px;color:#e6e6e6">Tynt 1mm consulting<br>Sales detail page redesign</div>
+    <div class="a caps" style="left:720px;top:975px;color:#e6e6e6">Total style · Life hair · Makeup<br>3 pages, 1 design system</div>
+  </section>
+
+  <!-- 02 OVERVIEW -->
+  <section style="height:1130px">
+    <div class="a" style="left:105px;top:130px;width:520px">
+      <div class="h-bold">틴트 1mm 컨설팅<br>판매 상세페이지 리디자인</div>
+      <div class="body">
+        <p>틴트는 얼굴과 체형 데이터를 바탕으로 퍼스널 컬러, 헤어, 코디를<br>추천하는 스타일 컨설팅 서비스입니다.</p>
+        <p>기존 토탈 스타일 컨설팅 상세페이지를 다시 디자인하고,<br>같은 디자인 시스템을 인생 머리·메이크업 컨설팅 상세페이지까지<br>적용했습니다.</p>
+        <p>토탈 스타일·메이크업 상세페이지에 들어간 모델 이미지도<br>모두 직접 제작했습니다.</p>
+      </div>
+    </div>
+    <dl class="meta" style="top:140px;margin:0">
+      <div><span>SERVICE</span><span>틴트 1mm 컨설팅</span></div>
+      <div><span>PAGES</span><span>토탈 스타일 · 인생 머리 · 메이크업 컨설팅</span></div>
+      <div><span>ROLE</span><span>기획 · 디자인 · 이미지 제작</span></div>
+      <div><span>YEAR</span><span>2026</span></div>
+    </dl>
+    <div class="ph fill" style="left:720px;top:420px;width:330px;height:440px;background-image:url(work/tynt/total/assets/d-s6-case1-after.jpg);background-position:center 20%"></div>
+    <div class="ph fill" style="left:1070px;top:560px;width:350px;height:440px;background-image:url(work/tynt/makeup/assets/d-s5-benefit2-after.jpg);background-position:center 20%"></div>
+  </section>
+
+  <!-- 03 DEVICE : 실제 페이지 3종 -->
+  <section style="height:1210px">
+    <div class="a" style="left:20px;top:0;width:1400px;height:1170px;background:#f4f4f4"></div>
+    <div class="a" style="left:0;top:110px;width:1440px;text-align:center"><span class="eyebrow">THE PAGES</span><div class="body" style="margin-top:10px">같은 디자인 시스템으로 만든 세 개의 상세페이지입니다. 폰 화면 안에서 직접 스크롤해 볼 수 있습니다.</div></div>
+    <div class="dev" style="left:155px;top:220px;width:330px;height:714px"><div class="scr"><iframe class="live" src="work/tynt/total/index.html" title="1mm 토탈 스타일 컨설팅 상세페이지" loading="lazy"></iframe></div></div>
+    <div class="dev" style="left:555px;top:220px;width:330px;height:714px"><div class="scr"><iframe class="live" src="work/tynt/hair/index.html" title="1mm 인생 머리 컨설팅 상세페이지" loading="lazy"></iframe></div></div>
+    <div class="dev" style="left:955px;top:220px;width:330px;height:714px"><div class="scr"><iframe class="live" src="work/tynt/makeup/index.html" title="1mm 메이크업 컨설팅 상세페이지" loading="lazy"></iframe></div></div>
+    <div class="dev-cap" style="left:155px;top:970px;width:330px"><b>1mm 토탈 스타일 컨설팅</b>89,000</div>
+    <div class="dev-cap" style="left:555px;top:970px;width:330px"><b>1mm 인생 머리 컨설팅</b>49,000</div>
+    <div class="dev-cap" style="left:955px;top:970px;width:330px"><b>1mm 메이크업 컨설팅</b>39,000</div>
+  </section>
+
+  <!-- 04 PROBLEM -->
+  <section style="height:1330px">
+    <div class="a" style="left:105px;top:170px;width:560px">
+      <div class="h-bold">기존 페이지는<br>무엇을 읽어야 할지<br>보이지 않았습니다.</div>
+      <div class="body"><p>고객이 받아보는 리포트 화면도 리디자인할 예정이지만,<br>구매가 일어나는 판매 상세페이지부터 바꿨습니다.<br>고객 입장에서 처음부터 끝까지 읽어 보며 걸리는 부분을 정리했습니다.</p></div>
+    </div>
+    <!-- 같은 규격의 폰 2대: 왼쪽 기존 페이지, 오른쪽 리디자인 (실제 페이지 자동 스크롤) -->
+    <div class="dev sm" style="left:105px;top:520px;width:290px;height:580px"><div class="scr"><div class="a" style="inset:0;background:url(work/shots/crops/before-makeup-0.jpg) center top/cover"></div></div></div>
+    <div class="dev sm" style="left:415px;top:620px;width:290px;height:580px"><div class="scr"><iframe class="live auto" data-start="0" src="work/tynt/makeup/index.html" title="리디자인한 1mm 메이크업 컨설팅 상세페이지" loading="lazy"></iframe></div></div>
+    <div class="a caps" style="left:105px;top:1124px;width:290px;text-align:center;color:#9a9a9a">Before</div>
+    <div class="a caps" style="left:415px;top:1224px;width:290px;text-align:center;color:#111">After</div>
+    <div class="insight" style="top:250px"><span class="tag">001</span><div class="title">Readability</div><div class="sub">읽는 순서가 없는 화면</div><div class="desc">한 화면에 공감 문구, 말풍선, 이모지, 강조색이 함께 들어가 있어<br>어떤 문장을 먼저 읽어야 하는지 보이지 않았습니다.</div></div>
+    <div class="insight" style="top:570px"><span class="tag">002</span><div class="title">Color</div><div class="sub">AI가 만든 것 같은 색감</div><div class="desc">보라색 그라디언트와 이모지 위주의 구성이라<br>실제 서비스보다 자동으로 만든 페이지처럼 보였습니다.</div></div>
+    <div class="insight" style="top:890px"><span class="tag">003</span><div class="title">Imagery</div><div class="sub">사진보다 먼저 보이는 색</div><div class="desc">코디·헤어스타일 추천처럼 사진이 많이 들어가는 페이지인데<br>배경과 카드에도 색이 많아, 사진이 늘어날수록 화면이 조잡해 보였습니다.</div></div>
+  </section>
+
+  <!-- 05 DIRECTION -->
+  <section class="light" style="height:1190px">
+    <div class="ph r6 fill" style="left:20px;top:0;width:1400px;height:1190px;background:#0b0b0b">
+      <div class="a" style="left:0;top:0;width:760px;height:1190px;background:url(work/tynt/total/assets/d-s1-card3-after.jpg) center 30%/cover"></div>
+    </div>
+    <div class="a" style="left:880px;top:160px;width:500px">
+      <span class="eyebrow" style="color:#9a9a9a">DIRECTION</span>
+      <div class="h-bold" style="margin-top:14px">세 가지 기준으로<br>다시 디자인했습니다.</div>
+    </div>
+    <div class="rule" style="top:430px"><div class="circle">A</div><div class="st">한 화면에 강조할 메시지 1개</div><div class="body"><p>섹션마다 읽혀야 할 문장을 하나로 정하고,<br>큰 제목과 짧은 설명만 남겼습니다.</p></div></div>
+    <div class="rule" style="top:665px"><div class="circle">B</div><div class="st">블랙 · 화이트 · 그레이</div><div class="body"><p>페이지 색은 무채색으로 제한하고,<br>색은 코디와 헤어 사진에서만 보이도록 했습니다.</p></div></div>
+    <div class="rule" style="top:900px"><div class="circle">C</div><div class="st">숫자 강조</div><div class="body"><p>4,000+, 100p, 4.9처럼 구매를 결정하게 하는 숫자는<br>얇고 크게 키우고, 설명은 그 아래 한 줄로 붙였습니다.</p></div></div>
+  </section>
+
+  <!-- 06 A : 한 화면에 메시지 하나 (EQL 레이아웃) -->
+  <section style="height:3480px;background:#f6f6f6">
+    <div class="circle" style="left:150px;top:120px;width:80px;height:80px;font-size:40px">A</div>
+    <div class="a" style="left:830px;top:116px;font-size:60px;font-weight:700;letter-spacing:-.04em;line-height:1.12">한 화면에<br><span style="padding-left:170px">메시지 하나</span></div>
+    <div class="a body" style="left:1000px;top:290px;width:380px;font-size:12px">
+      <p>기존 문제 제기 구간은 질문, 말풍선 3개, 이모지가 한 화면에 이어져 전달하려는 메시지가 여러 개로 흩어져 있었습니다.</p>
+      <p>리디자인에서는 ‘Just 1mm away.’와 ‘나만의 스타일 기준을 아직 모를 뿐이에요.’ 두 문장만 남기고, 나머지는 사진으로 보여줬습니다.</p>
+    </div>
+    <!-- 실제 페이지가 자동으로 스크롤되는 폰 (마우스를 올리면 멈추고 직접 스크롤 가능) -->
+    <div class="dev lg" style="left:545px;top:420px;width:350px;height:758px"><div class="scr"><iframe class="live auto" data-start="1860" src="work/tynt/total/index.html" title="1mm 토탈 스타일 컨설팅 상세페이지" loading="lazy"></iframe></div></div>
+    <div class="dev sm" style="left:175px;top:900px;width:260px;height:563px"><div class="scr"><iframe class="live auto" data-start="6200" src="work/tynt/makeup/index.html" title="1mm 메이크업 컨설팅 상세페이지" loading="lazy"></iframe></div></div>
+    <div class="dev sm" style="left:1010px;top:1130px;width:260px;height:563px"><div class="scr"><iframe class="live auto" data-start="3600" src="work/tynt/makeup/index.html" title="1mm 메이크업 컨설팅 상세페이지" loading="lazy"></iframe></div></div>
+
+    <!-- 페이지에 쓰인 키워드 + 애프터 이미지 -->
+    <div class="wall" style="top:1980px">
+      <div>Personal Color, <i class="wpic" style="background-image:url(work/tynt/total/assets/d-s5-benefit1-after.jpg);background-position:center 25%"></i> Face Shape, Best Hair,</div>
+      <div>Hair Simulation, Fashion Consulting, <i class="wpic" style="background-image:url(work/tynt/makeup/assets/d-s1-rv2-after.jpg);background-position:center 20%"></i></div>
+      <div>100+ Looks, All in One, Makeup Code,</div>
+      <div><i class="wpic" style="background-image:url(work/tynt/total/assets/d-s6-case2-after.jpg);background-position:center 25%"></i> Before, After, Offline vs. Tynt,</div>
+      <div>Diagnosis Report, Just 1mm away. <i class="wpic" style="background-image:url(work/tynt/makeup/assets/d-s5-benefit3-after.jpg);background-position:center 30%"></i></div>
+    </div>
+    <div class="dev sm" style="left:575px;top:1800px;width:290px;height:628px;z-index:2"><div class="scr"><iframe class="live auto" data-start="5020" src="work/tynt/total/index.html" title="1mm 토탈 스타일 컨설팅 상세페이지" loading="lazy"></iframe></div></div>
+
+    <!-- 세 페이지를 한 화면에 -->
+    <div class="wide" style="left:270px;top:2700px;width:900px;height:620px">
+      <div class="wide__bar"><i></i><i></i><i></i><b>Tynt 1mm consulting — 3 pages, 1 design system</b></div>
+      <div class="wide__cols">
+        <div class="col"><iframe class="live auto" data-start="0" src="work/tynt/total/index.html" title="1mm 토탈 스타일 컨설팅 상세페이지" loading="lazy"></iframe></div>
+        <div class="col"><iframe class="live auto" data-start="0" src="work/tynt/hair/index.html" title="1mm 인생 머리 컨설팅 상세페이지" loading="lazy"></iframe></div>
+        <div class="col"><iframe class="live auto" data-start="0" src="work/tynt/makeup/index.html" title="1mm 메이크업 컨설팅 상세페이지" loading="lazy"></iframe></div>
+      </div>
+    </div>
+    <div class="a eyebrow" style="left:0;width:1440px;top:3350px;text-align:center">TOTAL STYLE · LIFE HAIR · MAKEUP</div>
+  </section>
+
+  <!-- 07 B : 색은 사진에만 -->
+  <section style="height:2480px">
+    <div class="ph fill" style="left:20px;top:5px;width:1400px;height:1100px;background:#0b0b0b">
+      <div class="a" style="inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;opacity:.5">
+        <div style="background:url(work/tynt/total/assets/d-s6-case1-after.jpg) center/cover"></div>
+        <div style="background:url(work/tynt/total/assets/d-s6-case2-after.jpg) center/cover"></div>
+        <div style="background:url(work/tynt/total/assets/d-s6-case3-after.jpg) center/cover"></div>
+        <div style="background:url(work/tynt/total/assets/d-s5-benefit1-after.jpg) center/cover"></div>
+      </div>
+    </div>
+    <div class="circle" style="left:125px;top:175px;background:#fff;color:#000">B</div>
+    <div class="dev" style="left:560px;top:300px;width:320px;height:693px"><div class="scr"><div class="shot" data-src="work/shots/crops/after-total-5020.jpg"></div></div></div>
+
+    <div class="a h-xl" style="left:130px;top:1265px;width:440px;text-align:center">비포·애프터가<br>먼저 보이게</div>
+    <div class="a body" style="left:255px;top:1415px;width:460px">
+      <p>시뮬레이션은 이 상품의 가장 큰 강점이라 페이지에 이미지가 많이 들어갑니다.</p>
+      <p>기존에는 섹션마다 배경과 컬러가 달라 이미지와 색이 겹쳤고,<br>강조하고 싶은 부분이 명확히 보이지 않았습니다.</p>
+      <p>리디자인에서는 바탕을 블랙으로 통일해<br>비포·애프터 스타일이 더 분명하게 보이도록 배치했습니다.</p>
+    </div>
+    <div class="ph fill" style="left:845px;top:1160px;width:575px;height:730px;background-image:url(work/tynt/total/assets/d-s1-card4-after.jpg);background-position:center 30%"></div>
+
+    <div class="slider" id="slider" style="top:2010px"></div>
+    <div class="a caps" style="left:0;top:2360px;width:1440px;text-align:center;color:#8a8a8a">Total style · Makeup consulting — after images, all produced by Seohyun Yun</div>
+  </section>
+
+  <!-- 08 C : 숫자가 먼저 읽히게 -->
+  <section style="height:1840px">
+    <div class="ph fill" style="left:20px;top:50px;width:1400px;height:550px;background:#0b0b0b">
+      <div class="a" style="inset:0;display:flex;gap:4px;opacity:.6">
+        <div style="flex:1;background:url(work/tynt/makeup/assets/f-svc1.jpg) center/cover"></div>
+        <div style="flex:1;background:url(work/tynt/makeup/assets/f-svc2.jpg) center/cover"></div>
+        <div style="flex:1;background:url(work/tynt/makeup/assets/f-svc3.jpg) center/cover"></div>
+      </div>
+    </div>
+    <div class="circle" style="left:125px;top:220px;background:#fff;color:#000">C</div>
+    <div class="dev" style="left:560px;top:300px;width:320px;height:693px"><div class="scr"><div class="shot" data-src="work/shots/crops/after-total-1000.jpg"></div></div></div>
+
+    <div class="a h-xl" style="left:240px;top:1160px;width:370px;text-align:center">숫자가<br>먼저 읽히게</div>
+    <div class="a body" style="left:350px;top:1310px;width:460px">
+      <p>신청 수와 가격처럼 구매를 결정하게 하는 숫자가 문장 속에 묻혀 있었습니다.</p>
+      <p>‘4,000+’는 제목 크기로 꺼내 가장 먼저 읽히게 했고,<br>가격 섹션은 아이콘 카드 대신 오프라인 컨설팅과 틴트 가격을<br>나란히 놓은 비교표로 바꿨습니다.</p>
+    </div>
+    <div class="dev sm" style="left:975px;top:1180px;width:250px;height:541px"><div class="scr"><div class="shot" data-src="work/shots/crops/after-total-10230.jpg"></div></div></div>
+  </section>
+
+  <!-- 09 UI SYSTEM -->
+  <section style="height:2960px">
+    <div class="a h-xl" style="left:458px;top:150px">User Interface<br><span style="margin-left:130px">Style Guide</span></div>
+    <div class="a body" style="left:588px;top:306px;width:340px">
+      <p>블랙과 화이트 섹션을 번갈아 쓰고,<br>정보의 위계는 그레이 4단계로 나눴습니다.</p>
+      <p>Bodoni Moda는 워드마크, Inter Tight는 숫자와 영문,<br>Noto Sans KR은 본문에만 썼습니다.</p>
+    </div>
+    <div class="sw" style="left:255px;top:590px;width:227px;height:228px;background:#2a2a2a">Gray 04<br>Hex 2A2A2A</div>
+    <div class="sw" style="left:255px;top:825px;width:227px;height:228px;background:#7a7a7a">Gray 03<br>Hex 7A7A7A</div>
+    <div class="sw" style="left:490px;top:825px;width:227px;height:228px;background:#bdbdbd;color:#000">Gray 02<br>Hex BDBDBD</div>
+    <div class="sw" style="left:725px;top:590px;width:695px;height:463px;background:#f2f2f2;color:#000">Gray 01<br>Hex F2F2F2
+      <div class="ico-row" style="align-items:center">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/><circle cx="24" cy="24" r="5" fill="#0b0b0b"/></svg>
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><defs><path id="ring" d="M24 24 m-18 0 a18 18 0 1 1 36 0 a18 18 0 1 1 -36 0"/></defs><text font-family="Inter Tight" font-size="6.4" letter-spacing="1.2" fill="#0b0b0b"><textPath href="#ring">2026 WINTER · 1MM STYLE · TYNT ·</textPath></text><text x="24" y="27" text-anchor="middle" font-family="Bodoni Moda" font-weight="800" font-size="9" fill="#0b0b0b">Tynt</text></svg>
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 24h26M28 16l8 8-8 8" fill="none" stroke="#0b0b0b" stroke-width="1.5"/></svg>
+      </div>
+      <div class="a caps" style="left:0;right:0;top:268px;display:flex;justify-content:space-around;padding:0 80px;color:#7a7a7a"><span>Caption dot</span><span>Text ring</span><span>Arrow</span></div>
+    </div>
+    <div class="sw" style="left:20px;top:1060px;width:227px;height:228px;background:#0b0b0b">Black<br>Hex 0B0B0B</div>
+    <div class="sw" style="left:255px;top:1060px;width:227px;height:228px;background:#fff;color:#000;border:1px solid #ddd">White<br>Hex FFFFFF</div>
+    <div class="sw" style="left:490px;top:1195px;width:227px;height:295px;background:#e4e4e4;color:#000">Ground<br>Hex E4E4E4</div>
+
+    <div class="fonts" style="top:1640px"><span style="font-family:var(--didone);font-weight:800">Bodoni Moda</span><small>[Display]</small><br><span style="font-family:var(--thin);font-weight:200">Inter Tight</span><small>[Eng · Numerals]</small><br><span style="font-family:var(--kr);font-weight:500">Noto Sans KR</span><small>[Kor]</small></div>
+
+    <div class="spec" style="left:957px;top:2135px;width:228px;height:320px">
+      <span style="left:18px;top:14px;font-size:34px;font-weight:500">178</span>
+      <span style="right:18px;top:20px;font-size:17px;font-weight:500">118</span>
+      <span style="left:18px;bottom:18px;font-size:13px">21</span>
+      <span style="right:18px;bottom:20px;font-size:9px">13</span>
+      <span style="left:18px;top:60px;font-size:9px;color:#8a8a8a;line-height:1.6">Wordmark<br>Numerals</span>
+      <span style="left:18px;bottom:40px;font-size:9px;color:#8a8a8a">Heading · Body (px, 430 base)</span>
+    </div>
+    <div class="glyph" style="left:1192px;top:2135px;width:228px;height:228px"><div class="lab">English</div><div class="big" style="font-family:var(--thin);font-weight:100">A</div></div>
+    <div class="glyph" style="left:1192px;top:2370px;width:228px;height:228px"><div class="lab">Korean</div><div class="big" style="font-family:var(--kr);font-weight:500">가</div></div>
+    <div class="ph fill" style="left:20px;top:2365px;width:700px;height:480px;background-image:url(work/tynt/total/assets/d-s5-benefit1-after.jpg);background-position:center 25%"></div>
+  </section>
+
+  <!-- 10 CREDIT -->
+  <section style="height:1640px">
+    <div class="ph fill" style="left:20px;top:0;width:697px;height:485px;background-image:url(work/tynt/makeup/assets/f-svc2.jpg);background-position:center 40%"></div>
+    <div class="ph fill" style="left:722px;top:0;width:698px;height:970px;background-image:url(work/tynt/total/assets/d-s1-card1-after.jpg);background-position:center 25%"></div>
+    <div class="credits" style="top:670px">
+      <div class="grp"><div class="role">Project</div><div class="name">틴트 1mm 컨설팅 판매 상세페이지 리디자인</div></div>
+      <div class="grp"><div class="role">Role</div><div class="name">기획 · 디자인 — 윤서현</div></div>
+      <div class="grp"><div class="role">Pages</div><div class="name"><a href="work/tynt/total/index.html" target="_blank" rel="noopener">1mm 토탈 스타일 컨설팅 ↗</a></div><div class="name"><a href="work/tynt/hair/index.html" target="_blank" rel="noopener">1mm 인생 머리 컨설팅 ↗</a></div><div class="name"><a href="work/tynt/makeup/index.html" target="_blank" rel="noopener">1mm 메이크업 컨설팅 ↗</a></div></div>
+      <div class="grp"><div class="role">Before</div><div class="name"><a href="https://tynt.ai/total-report" target="_blank" rel="noopener">tynt.ai/total-report ↗</a></div></div>
+      <div class="foot"><div class="didone" style="font-size:40px;color:#000;margin-bottom:14px">Tynt</div>© 2026 SEOHYUN YUN · <a href="index.html#work">BACK TO WORK</a></div>
+    </div>
+  </section>
+
+</div>
+<script>
+  // 가로 슬라이더: 토탈 스타일·메이크업 컨설팅 에프터 이미지
+  (function(){
+    var T='work/tynt/total/assets/', M='work/tynt/makeup/assets/', items=[
+      [T+'d-s5-benefit1-after.jpg','total'],[M+'d-s1-rv2-after.jpg','makeup'],[T+'d-s1-card1-after.jpg','total'],
+      [M+'d-s5-benefit1-after.jpg','makeup'],[T+'d-s6-case2-after.jpg','total'],[M+'d-s6-case1-after.jpg','makeup'],
+      [T+'d-s5-benefit2-after.jpg','total'],[M+'d-s1-rv3-after.jpg','makeup'],[T+'d-s6-case1-after.jpg','total'],
+      [M+'d-s6-case2-after.jpg','makeup'],[T+'d-s1-card4-after.jpg','total'],[M+'d-s5-benefit3-after.jpg','makeup'],
+      [T+'d-s6-case3-after.jpg','total'],[M+'d-s1-rv5-after.jpg','makeup'],[T+'d-s1-card3-after.jpg','total'],
+      [M+'d-s6-case3-after.jpg','makeup'],[M+'d-s5-benefit2-after.jpg','makeup']
+    ];
+    var heights=[230,290,300,260,230,295,290,230,280,300,230,290,270,230,295,300,260];
+    var s=document.getElementById('slider');
+    items.forEach(function(it,i){
+      var c=document.createElement('div');
+      c.className='card'+(i%3===1?' lb':'');
+      c.style.height=heights[i]+'px';
+      c.style.backgroundImage='url('+it[0]+')';
+      c.style.backgroundPosition='center 20%';
+      c.innerHTML='<span class="lbl">'+it[1].toUpperCase()+'</span>';
+      s.appendChild(c);
+    });
+  })();
+  // 페이지 캡처: 섹션별로 잘라 둔 이미지를 위쪽부터 채움
+  function placeShots(){
+    document.querySelectorAll('.shot').forEach(function(el){
+      el.style.backgroundImage='url('+el.dataset.src+')';
+      el.style.backgroundSize='100% auto';
+      el.style.backgroundPosition='0 0';
+    });
+  }
+  // 실제 페이지(iframe): 430px 폭 그대로 띄우고 폰 화면 크기에 맞게 축소
+  function placeLive(){
+    document.querySelectorAll('iframe.live').forEach(function(f){
+      var box=f.parentElement, w=box.clientWidth, h=box.clientHeight;
+      var k=w/430; f.style.width='430px'; f.style.height=(h/k)+'px'; f.style.transform='scale('+k+')';
+    });
+  }
+  // 폰 화면 안 페이지의 스크롤바 숨김
+  document.querySelectorAll('iframe.live').forEach(function(f){
+    f.addEventListener('load',function(){ try{ var st=f.contentDocument.createElement('style'); st.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}'; f.contentDocument.head.appendChild(st);}catch(e){} });
+  });
+  placeShots(); placeLive();
+  // 자동 스크롤: 실제 페이지(iframe)는 영상처럼 천천히 흘러가고, 마우스를 올리면 멈춰서 직접 볼 수 있음
+  (function(){
+    var SPEED=110; // px/s (페이지 기준)
+    function loop(el,step){var run=false,hover=false,last=0;
+      el.addEventListener('pointerenter',function(){hover=true});el.addEventListener('pointerleave',function(){hover=false;last=0});
+      new IntersectionObserver(function(es){run=es[0].isIntersecting;last=0},{threshold:.05}).observe(el);
+      (function tick(t){ if(run&&!hover){ if(last) step((t-last)/1000); last=t; } requestAnimationFrame(tick); })(0);
+    }
+    document.querySelectorAll('iframe.live.auto').forEach(function(f){
+      var y=+f.dataset.start||0, ready=false;
+      f.addEventListener('load',function(){ setTimeout(function(){ try{f.contentWindow.scrollTo(0,y);}catch(e){} ready=true; },600); });
+      loop(f.parentElement,function(dt){ if(!ready) return; try{ var w=f.contentWindow, d=w.document.documentElement, max=d.scrollHeight-w.innerHeight;
+        y=w.scrollY+SPEED*dt; if(y>=max-1){ y=0; } w.scrollTo(0,y);}catch(e){} });
+    });
+    document.querySelectorAll('.roll').forEach(function(r){
+      var H=+r.dataset.h, y=+r.dataset.start||0;
+      loop(r,function(dt){ var k=r.clientWidth/430, view=r.clientHeight/k; y+=SPEED*dt; if(y>H-view) y=0; r.style.backgroundPosition='0 '+(-y*k)+'px'; });
+    });
+  })();
+  // 화면이 1440px보다 좁으면 전체를 비율대로 축소
+  function fit(){var p=document.getElementById('page');p.style.zoom=Math.min(1,window.innerWidth/1440);}
+  window.addEventListener('resize',fit);fit();
+</script>
+<script>window.MOTION={
+  skipWide:1300,
+  reveal:'#page > section > *, #page section > .ph > *, .wall > div',
+  clip:'.h-xl, .h-bold, .didone',
+  zoom:'.wpic',
+  float:[['.circle',-.06]],
+  drift:'.wall > div'
+};</script>
+<script src="motion.js"></script>
+</body>
+</html>
