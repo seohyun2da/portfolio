@@ -241,7 +241,7 @@ sup { font-size: .3em; vertical-align: top; position: relative; top: .12em; marg
   display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter);
   margin-bottom: 6vw;
 }
-.look__img { aspect-ratio: 332 / 480; transition: filter .3s; }
+.look__img { aspect-ratio: 1 / 1; background-size: cover; background-position: center; transition: filter .3s; }
 .look:hover .look__img { filter: brightness(.9); }
 .look__meta { display: flex; justify-content: space-between; margin: 1.1vw 0 .5vw; }
 

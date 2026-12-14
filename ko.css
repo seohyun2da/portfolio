@@ -75,7 +75,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 /* ---------- BEAUTY& feed (instagram-like grid with videos) ---------- */
 .press {
   --feed-w: 65vw; --feed-gap: .8vw;
-  background: var(--placeholder);
+  background: #fff;
   cursor: pointer;
   transition: height .6s cubic-bezier(.65,0,.35,1);
 }
